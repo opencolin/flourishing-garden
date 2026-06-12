@@ -1,7 +1,18 @@
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
+import { Divider } from "./components/Divider";
+import { Section } from "./components/Section";
 import { RefCode } from "./components/RefCode";
+import { DuotonePlate } from "./components/Duotone";
 import { site } from "./lib/site";
+import { RHYTHMS, type Rhythm } from "./lib/floor";
+
+const MODE: Record<Rhythm, string> = {
+  quiet: "Day",
+  community: "Night",
+  stewardship: "Care",
+  open: "Open",
+};
 
 export default function Home() {
   return (
@@ -9,7 +20,7 @@ export default function Home() {
       <Nav />
       <main id="top" className="flex-1">
         {/* —— hero —— */}
-        <section className="wrap pt-16 pb-20 md:pt-24 animate-rise">
+        <section className="wrap pt-16 pb-14 md:pt-24 animate-rise">
           <div className="flex items-baseline justify-between gap-4">
             <span className="eyebrow">{site.kicker}</span>
             <RefCode slug="hero" label="FF-14F-SF" />
@@ -39,6 +50,50 @@ export default function Home() {
             <span className="inline-flex items-center gap-1.5">
               <span className="pulse inline-block h-1.5 w-1.5 rounded-full bg-accent" /> {site.tagline}
             </span>
+          </div>
+        </section>
+
+        <Divider slug="rhythm" />
+
+        {/* —— the four rhythms —— */}
+        <Section id="rhythm" eyebrow="The cadence" title="Four rhythms" slug="rhythm">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            The floor runs on four rhythms. Two quiet, two loud — all of them on purpose. The
+            day is for the work; the night is for the people who do it.
+          </p>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {RHYTHMS.map((r) => (
+              <div key={r.code} className="card-hard flex flex-col p-5">
+                <div className="flex items-center justify-between">
+                  <span className="eyebrow">{r.code}</span>
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-accent">
+                    {MODE[r.key]}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-display text-lg font-extrabold uppercase leading-tight tracking-tight">
+                  {r.title}
+                </h3>
+                <p className="mt-2 font-serif text-[15px] leading-snug text-muted">{r.caption}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Divider slug="frame" />
+
+        {/* —— institute frame (the one duotone plate) —— */}
+        <section className="wrap grid items-center gap-8 py-12 md:grid-cols-2">
+          <DuotonePlate />
+          <div>
+            <span className="eyebrow">The 14th floor</span>
+            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight">
+              An institute, not an office
+            </h2>
+            <p className="mt-4 max-w-md font-serif text-[15px] text-muted">
+              On the 14th floor of Frontier Tower, the floor keeps the manners of a scientific
+              institute and the hours of a good bar. Quiet rooms for the work, a long table for
+              the night, and a heated pool for the in-between. The kettle&apos;s always on.
+            </p>
           </div>
         </section>
       </main>
