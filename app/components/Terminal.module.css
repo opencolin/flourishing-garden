@@ -1,0 +1,66 @@
+/* Terminal-scoped styles. Colors read --bg/--accent from the data-theme="phosphor"
+   ancestor, so the same component would re-skin under any theme. */
+
+.frame {
+  border: 2px solid transparent;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      color-mix(in srgb, var(--accent) 12%, transparent) 38%,
+      color-mix(in srgb, var(--accent) 12%, transparent) 62%,
+      var(--accent) 100%
+    ) border-box;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 220% 100%;
+  background-position: 0 0, 0 0;
+  animation: arcSlide 3.4s linear infinite;
+}
+
+@keyframes arcSlide {
+  to { background-position: 0 0, 220% 0; }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  padding: 0.55rem 0.9rem;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.screen {
+  min-height: 360px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 1.1rem 1.1rem 1.3rem;
+  cursor: text;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  caret-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame { animation: none; }
+}

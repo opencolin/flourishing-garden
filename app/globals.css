@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   Hermes Garden — tokens, theming, atoms.
+   Palette/scale mirror /docs/brand/tokens.css (the design source of truth).
+   Two themes wired now (paper = default, phosphor = the machine); toggle UI = v2.
+   ========================================================================= */
+
+@theme {
+  /* —— static palette —— */
+  --color-paper: #ffffff;
+  --color-paper-warm: #f6f8fa;
+  --color-ink: #1c1e21;
+  --color-ink-soft: #525860;
+
+  --color-amber: #ffac02;
+  --color-phosphor: #170d02;
+  --color-phosphor-2: #0c0700;
+  --color-signal: #ff2702;
+
+  --color-blue: #0171a9;
+  --color-blue-electric: #1769ff;
+  --color-navy: #010a26;
+  --color-steel: #276285;
+  --color-brandgreen: #61ce70;
+
+  --color-gold: #ffd700;
+  --color-gold-ink: #7a5800;
+  --color-tagblue: #60a5fa;
+  --color-taggreen: #4ade80;
+
+  /* —— semantic colors (resolve per [data-theme] at runtime) —— */
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-content: var(--fg);
+  --color-muted: var(--fg-soft);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-line: var(--line);
+  --color-frame: var(--frame);
+
+  /* —— type families (self-hosted OFL via @fontsource) —— */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-serif: "Tinos", "Times New Roman", serif;
+  --font-pixel: "Pixelify Sans Variable", "JetBrains Mono Variable", monospace;
+  --font-terminal: "VT323", "JetBrains Mono Variable", monospace;
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+
+  /* —— structure / motion —— */
+  --container-max: 1140px;
+  --ease-machine: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* —— theme token sets —— */
+:root,
+[data-theme="paper"] {
+  --bg: #ffffff;
+  --surface: #fbfbf9;
+  --fg: #1c1e21;
+  --fg-soft: #525860;
+  --accent: #0171a9;
+  --accent2: #1769ff;
+  --line: color-mix(in srgb, #0171a9 32%, transparent);
+  --frame: #000000;
+  color-scheme: light;
+}
+
+[data-theme="phosphor"] {
+  --bg: #170d02;
+  --surface: #0c0700;
+  --fg: #ffac02;
+  --fg-soft: rgba(255, 172, 2, 0.62);
+  --accent: #ffac02;
+  --accent2: #ff2702;
+  --line: color-mix(in srgb, #ffac02 38%, transparent);
+  --frame: #ffac02;
+  color-scheme: dark;
+}
+
+/* —— base —— */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+/* —— atoms —— */
+@utility wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+/* hard offset shadow + 2px frame, sharp corners — the "printed sticker" card */
+@utility card-hard {
+  background: var(--surface);
+  border: 2px solid var(--frame);
+  box-shadow: 6px 6px 0 var(--frame);
+  border-radius: 0;
+}
+
+/* marching-ants animated dashed frame (the signature micro-effect) */
+@utility ants {
+  background-image:
+    linear-gradient(90deg, var(--accent) 50%, transparent 0),
+    linear-gradient(90deg, var(--accent) 50%, transparent 0),
+    linear-gradient(0deg, var(--accent) 50%, transparent 0),
+    linear-gradient(0deg, var(--accent) 50%, transparent 0);
+  background-size: 16px 2px, 16px 2px, 2px 16px, 2px 16px;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  animation: march 0.6s infinite linear;
+}
+
+/* —— signature keyframes (brand guide §5) —— */
+@keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+@keyframes march { to { background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1 } 50% { opacity: 0.45 } }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+
+.animate-rise { animation: rise 0.5s var(--ease-machine) both; }
+.animate-fade { animation: fade-in 0.6s var(--ease-machine) both; }
+.blink { animation: blink 1s steps(1) infinite; }
+.pulse { animation: pulse-soft 2s var(--ease-machine) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
