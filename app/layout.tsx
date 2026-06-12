@@ -29,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-full flex flex-col">
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('hg-theme');if(t==='phosphor'||t==='paper'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('ff-theme');if(t==='phosphor'||t==='paper'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
           }}
         />
         <a

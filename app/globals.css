@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   Hermes Garden — tokens, theming, atoms.
-   Palette/scale mirror /docs/brand/tokens.css (the design source of truth).
-   Two themes wired now (paper = default, phosphor = the machine); toggle UI = v2.
+   The Flourishing Floor — tokens, theming, atoms.
+   Two poles: paper (default, quiet by day) ⇄ phosphor (community by night).
+   Design system reused from Hermes Garden; voice + content are this project's.
    ========================================================================= */
 
 @theme {

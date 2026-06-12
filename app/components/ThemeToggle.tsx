@@ -18,7 +18,7 @@ export function ThemeToggle() {
     const next: Theme = theme === "paper" ? "phosphor" : "paper";
     document.documentElement.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("hg-theme", next);
+      localStorage.setItem("ff-theme", next);
     } catch {
       /* storage unavailable — toggle still works for the session */
     }

@@ -28,12 +28,10 @@ export function Nav() {
             </a>
           ))}
           <a
-            href="https://github.com/NousResearch"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted transition-colors duration-150 hover:text-content"
+            href="/#membership"
+            className="border border-frame px-2.5 py-1 text-content transition-colors duration-150 hover:bg-accent hover:text-canvas"
           >
-            Source <span aria-hidden>↗</span>
+            Apply
           </a>
           <ThemeToggle />
         </nav>

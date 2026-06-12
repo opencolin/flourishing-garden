@@ -1,6 +1,6 @@
 {
-  "name": "hermes-garden",
-  "version": "2.0.0",
+  "name": "flourishing-floor",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "node scripts/gen-version.mjs && next dev",
@@ -28,5 +28,8 @@
     "eslint-config-next": "16.2.7",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["sharp", "unrs-resolver"]
   }
 }

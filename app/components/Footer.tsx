@@ -1,8 +1,7 @@
 import { site } from "../lib/site";
 import { version } from "../lib/version";
-import { LiveStat } from "./LiveStat";
 
-// Footer: generated honest stamp + → social links + tagline + NODES label.
+// Footer: wordmark + place line, → links (external open a new tab), version stamp.
 export function Footer() {
   return (
     <footer className="mt-auto border-t-2 border-dashed border-line">
@@ -15,32 +14,33 @@ export function Footer() {
               </span>
             ))}
           </div>
-          <p className="mt-4 eyebrow">An independent homage to Nous Research</p>
+          <p className="mt-4 eyebrow">A living lab for human flourishing · Frontier Tower</p>
           <p className="mt-4 max-w-md font-serif italic text-muted">{site.tagline}</p>
         </div>
 
         <nav className="flex flex-col gap-1.5 font-mono text-sm">
-          {site.links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted transition-colors duration-150 hover:text-content"
-            >
-              <span aria-hidden>→</span> {l.label}
-            </a>
-          ))}
+          {site.links.map((l) => {
+            const external = l.href.startsWith("http");
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="text-muted transition-colors duration-150 hover:text-content"
+              >
+                <span aria-hidden>→</span> {l.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
 
       <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-10 eyebrow">
-        <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span>Nodes</span>
-          <LiveStat />
-        </span>
+        <span>Quiet by day · Community by night</span>
         <span className="tabular-nums">
-          {site.name} v{version.version} · {version.sha} · MIT License · {version.year}
+          {site.name} v{version.version} · {version.sha} · San Francisco · {version.year}
         </span>
       </div>
     </footer>
