@@ -8,7 +8,7 @@ import { FloorStatus } from "./components/FloorStatus";
 import { Terminal } from "./components/Terminal";
 import { FloorForm } from "./components/FloorForm";
 import { site } from "./lib/site";
-import { RHYTHMS, SPACES, MEMBERSHIP, ABOUT, type Rhythm } from "./lib/floor";
+import { RHYTHMS, SPACES, MEMBERSHIP, ABOUT, POLICIES, LEADS, type Rhythm } from "./lib/floor";
 
 const MODE: Record<Rhythm, string> = {
   quiet: "Day",
@@ -230,6 +230,65 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </Section>
+
+        <Divider slug="norms" />
+
+        {/* —— norms & care —— */}
+        <Section id="norms" eyebrow="House rules" title="Norms &amp; care" slug="norms">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            Clear norms keep the floor welcoming and productive. Six of them — terse on purpose,
+            and meant.
+          </p>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {POLICIES.map((p) => {
+              const safety = p.code === "FF-POL-06";
+              return (
+                <div
+                  key={p.code}
+                  className={`card-hard p-5 ${safety ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                >
+                  <div className="flex items-center justify-between eyebrow">
+                    <span>{p.code}</span>
+                    {safety && <span className="text-accent">Priority</span>}
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-extrabold uppercase leading-tight tracking-tight">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 max-w-3xl font-serif text-[15px] leading-snug text-muted">
+                    {p.summary}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+
+        <Divider slug="contact" />
+
+        {/* —— floor leads —— */}
+        <Section id="contact" eyebrow="Find us" title="Floor leads" slug="contact">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            Reach the anchor team for partnerships, hosting, or a question. Roles, not names for
+            show — write to whichever fits and it&apos;ll find the right person.
+          </p>
+          <div className="mt-9 grid gap-5 sm:grid-cols-3">
+            {LEADS.map((l) => (
+              <div key={l.role} className="card-hard p-5">
+                <h3 className="font-display text-base font-extrabold uppercase leading-tight tracking-tight">
+                  {l.role}
+                </h3>
+                <p className="mt-2 font-serif text-[14px] leading-snug text-muted">{l.remit}</p>
+                <a
+                  href={`mailto:${l.email}`}
+                  className="mt-4 inline-block font-mono text-sm text-accent underline-offset-4 hover:underline"
+                >
+                  {l.email}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 eyebrow">Frontier Tower · 14th Floor · San Francisco · Est. 2026</p>
         </Section>
       </main>
       <Footer />
