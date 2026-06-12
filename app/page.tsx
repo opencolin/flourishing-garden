@@ -5,6 +5,7 @@ import { Section } from "./components/Section";
 import { RefCode } from "./components/RefCode";
 import { DuotonePlate, DuotoneImage } from "./components/Duotone";
 import { FloorStatus } from "./components/FloorStatus";
+import { Terminal } from "./components/Terminal";
 import { site } from "./lib/site";
 import { RHYTHMS, SPACES, type Rhythm } from "./lib/floor";
 
@@ -75,6 +76,20 @@ export default function Home() {
                 <p className="mt-2 font-serif text-[15px] leading-snug text-muted">{r.caption}</p>
               </div>
             ))}
+          </div>
+        </Section>
+
+        <Divider slug="concierge" />
+
+        {/* —— the concierge terminal —— */}
+        <Section id="concierge" eyebrow="The front desk" title="Ask the floor" slug="concierge">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            The floor answers. Type into the concierge — it reads the same ledger the rest of the
+            site does, so it never makes anything up.{" "}
+            <span className="font-mono text-[13px]">events · spaces · membership · host · whoami</span>.
+          </p>
+          <div className="mt-8">
+            <Terminal />
           </div>
         </Section>
 

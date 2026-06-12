@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./Terminal.module.css";
+import { CADENCE, SPACES, MEMBERSHIP } from "../lib/floor";
 
 type Kind = "prompt" | "tool" | "out" | "sys";
 interface Line {
@@ -10,21 +11,85 @@ interface Line {
   time?: string;
 }
 
-const BOOT: Line = { kind: "sys", text: "hermes agent v0.16.0 · host: garden-01 · uptime 38d · MIT" };
+const BOOT: Line = {
+  kind: "sys",
+  text: "flourishing-floor concierge · frontier tower, 14F · quiet by day, community by night",
+};
 
-// Authored session (voice-reviewed): memory recall -> apply -> persist as a skill.
+// Authored intro session (voice-reviewed): the concierge answers, then hands you the keys.
 const SCRIPT: Line[] = [
-  { kind: "prompt", text: "how did we fix that docker networking issue last month?" },
-  { kind: "tool", text: 'session_search "docker networking"', time: "1.4s" },
+  { kind: "prompt", text: "what's on tonight?" },
+  { kind: "tool", text: "cadence --today", time: "0.2s" },
+  { kind: "out", text: "Friday → Long-Table Dinner, 19:30. Everyone eats. Members host, guests pitch in." },
+  { kind: "prompt", text: "and what is this place, exactly?" },
   {
     kind: "out",
     text:
-      "Found it — Feb 12 session. The containers couldn't reach each other on the default bridge. We switched to a custom overlay network, added explicit aliases, and set dns: 8.8.8.8 as a fallback.",
+      "A living lab for human flourishing. A room to practice, build, and care — quiet by day, full by night. Type 'help' and look around.",
   },
-  { kind: "prompt", text: "ship it here too — and remember it as a skill" },
-  { kind: "tool", text: 'skill_write "docker-overlay-fix"', time: "0.3s" },
-  { kind: "out", text: "Done. I'll reach for it next time without asking." },
 ];
+
+// —— the floor, queryable. Every answer reads from app/lib/floor.ts, so the
+//    concierge and the Floor Model never disagree. ——
+const NAV: Record<string, string> = { spaces: "floor", membership: "membership", host: "host" };
+
+function respond(cmd: string): Line[] | "clear" {
+  const c = cmd.toLowerCase().trim();
+  if (c === "clear") return "clear";
+  if (c === "") return [];
+
+  if (c === "help")
+    return [
+      { kind: "out", text: "commands — help · events · spaces · membership · host · whoami · clear" },
+      { kind: "out", text: "(spaces, membership and host will also walk you there.)" },
+    ];
+
+  if (c === "events" || c === "cadence")
+    return [
+      { kind: "tool", text: "cadence --week", time: "0.2s" },
+      ...CADENCE.map((e) => ({
+        kind: "out" as const,
+        text: `${e.day}  ${e.name.padEnd(18)} ${e.when.padEnd(7)} ${e.note}`,
+      })),
+    ];
+
+  if (c === "spaces" || c === "ls" || c === "floor")
+    return [
+      { kind: "tool", text: "ls /floor", time: "0.1s" },
+      ...SPACES.map((s) => ({
+        kind: "out" as const,
+        text: `${s.code.padEnd(13)} ${s.name.padEnd(16)} ${s.spec}`,
+      })),
+      { kind: "out", text: "→ opening the catalog…" },
+    ];
+
+  if (c === "membership" || c === "apply" || c === "join")
+    return [
+      { kind: "tool", text: "membership --terms", time: "0.2s" },
+      { kind: "out", text: MEMBERSHIP.terms },
+      { kind: "out", text: `included — ${MEMBERSHIP.included.join(" · ")}` },
+      { kind: "out", text: "→ the application is below." },
+    ];
+
+  if (c === "host" || c === "propose")
+    return [
+      { kind: "tool", text: "host --proposal", time: "0.2s" },
+      { kind: "out", text: "Send a proposal: title & intent · format & size · preferred dates & setup · members-only or public." },
+      { kind: "out", text: "→ the host form is below." },
+    ];
+
+  if (c === "whoami")
+    return [
+      { kind: "out", text: "a guest — for now. the floor doesn't know your name yet, but the kettle's on. apply and we'll fix that." },
+    ];
+
+  // —— easter eggs ——
+  if (c === "kettle") return [{ kind: "out", text: "● the kettle's on. it's always on." }];
+  if (c.startsWith("sudo")) return [{ kind: "out", text: "no root on the floor. it runs on consent, not privileges." }];
+  if (c === "flourish") return [{ kind: "out", text: "↑ that's the whole idea." }];
+
+  return [{ kind: "out", text: `command not found: ${cmd} — try 'help'` }];
+}
 
 function LineView({ line, caret }: { line: Line; caret?: boolean }) {
   if (line.kind === "sys") {
@@ -51,7 +116,7 @@ function LineView({ line, caret }: { line: Line; caret?: boolean }) {
     );
   }
   return (
-    <div className="mb-3">
+    <div className="mb-2 whitespace-pre-wrap">
       {line.text}
       {caret && (
         <span className="blink" aria-hidden>
@@ -60,34 +125,6 @@ function LineView({ line, caret }: { line: Line; caret?: boolean }) {
       )}
     </div>
   );
-}
-
-function respond(cmd: string): Line[] | "clear" {
-  const c = cmd.toLowerCase();
-  if (c === "clear") return "clear";
-  if (c === "") return [];
-  if (c === "help")
-    return [{ kind: "out", text: "commands — help · skills · setup · whoami · clear. (or just talk to it.)" }];
-  if (c === "skills")
-    return [
-      { kind: "tool", text: "skill_list", time: "0.1s" },
-      {
-        kind: "out",
-        text:
-          "claude-code · codex · imessage · findmy · macos-computer-use · ascii-art · architecture-diagram · … (auto-generated, growing)",
-      },
-    ];
-  if (c === "setup" || c === "hermes setup")
-    return [
-      { kind: "tool", text: "hermes setup", time: "0.6s" },
-      {
-        kind: "out",
-        text: "✓ gateway linked · ✓ memory mounted · ✓ sandbox: docker — now pick a channel: telegram / discord / slack / cli",
-      },
-    ];
-  if (c === "whoami")
-    return [{ kind: "out", text: "hermes — your agent. i live on this server now, and i remember." }];
-  return [{ kind: "out", text: `command not found: ${cmd} — try 'help'` }];
 }
 
 export function Terminal() {
@@ -177,6 +214,12 @@ export function Terminal() {
       if (cmd === "") return;
       setHistory((h) => [...h, { kind: "prompt", text: cmd }, ...res]);
       setInput("");
+      // navigator: some commands also walk you to the live section
+      const target = NAV[cmd.toLowerCase()];
+      if (target) {
+        const el = document.getElementById(target);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+      }
     },
     [input],
   );
@@ -187,7 +230,7 @@ export function Terminal() {
         <span className={styles.dot} />
         <span className={styles.dot} />
         <span className={styles.dot} />
-        <span className="ml-2 eyebrow">hermes@garden-01</span>
+        <span className="ml-2 eyebrow">concierge@flourishing-floor</span>
         <span className="ml-auto inline-flex items-center gap-1.5 eyebrow">
           <span className="pulse inline-block h-1.5 w-1.5 rounded-full bg-accent" /> live
         </span>
@@ -199,7 +242,7 @@ export function Terminal() {
         className={styles.screen}
         onClick={focusInput}
         role="log"
-        aria-label="Hermes agent session"
+        aria-label="Floor concierge session"
       >
         {rendered.map((l, i) => (
           <LineView key={`r${i}`} line={l} />
