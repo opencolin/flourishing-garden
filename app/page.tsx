@@ -6,8 +6,9 @@ import { RefCode } from "./components/RefCode";
 import { DuotonePlate, DuotoneImage } from "./components/Duotone";
 import { FloorStatus } from "./components/FloorStatus";
 import { Terminal } from "./components/Terminal";
+import { FloorForm } from "./components/FloorForm";
 import { site } from "./lib/site";
-import { RHYTHMS, SPACES, type Rhythm } from "./lib/floor";
+import { RHYTHMS, SPACES, MEMBERSHIP, ABOUT, type Rhythm } from "./lib/floor";
 
 const MODE: Record<Rhythm, string> = {
   quiet: "Day",
@@ -138,6 +139,98 @@ export default function Home() {
             </p>
           </div>
         </section>
+
+        <Divider slug="about" />
+
+        {/* —— about: mission / vision / values —— */}
+        <Section id="about" eyebrow="The premise" title="What the floor is for" slug="about">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {([["Mission", ABOUT.mission], ["Vision", ABOUT.vision], ["Values", ABOUT.values]] as const).map(
+              ([k, v]) => (
+                <div key={k} className="card-hard p-5">
+                  <div className="eyebrow text-accent">{k}</div>
+                  <p className="mt-3 font-serif text-[15px] leading-snug">{v}</p>
+                </div>
+              ),
+            )}
+          </div>
+        </Section>
+
+        <Divider slug="membership" />
+
+        {/* —— membership: belong —— */}
+        <Section id="membership" eyebrow="Belong" title="Become a member" slug="membership">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            Membership is an application to a living lab, not a checkout. We&apos;re looking for
+            alignment, contribution, and care — people who&apos;ll use the quiet and show up for the
+            nights.
+          </p>
+          <div className="mt-10 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h3 className="eyebrow">Why join</h3>
+              <ul className="mt-4 grid gap-4">
+                {MEMBERSHIP.whyJoin.map(([t, d]) => (
+                  <li key={t} className="border-l-2 border-line pl-4">
+                    <div className="font-display text-sm font-extrabold uppercase tracking-tight">{t}</div>
+                    <p className="mt-1 font-serif text-[15px] leading-snug text-muted">{d}</p>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="eyebrow mt-8">What&apos;s included</h3>
+              <ul className="mt-3 grid gap-1.5 font-mono text-sm">
+                {MEMBERSHIP.included.map((i) => (
+                  <li key={i} className="text-muted">
+                    <span className="text-accent" aria-hidden>›</span> {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="card-hard p-6">
+              <div className="flex items-baseline justify-between">
+                <span className="eyebrow">Application</span>
+                <RefCode slug="apply" label="FF-APPLY" />
+              </div>
+              <p className="mt-3 font-serif text-sm text-muted">{MEMBERSHIP.terms}</p>
+              <div className="mt-6">
+                <FloorForm kind="apply" />
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Divider slug="host" />
+
+        {/* —— host here —— */}
+        <Section id="host" eyebrow="Host here" title="Bring something to the floor" slug="host">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            We welcome facilitators, researchers, and community stewards. Members-first scheduling;
+            public collaborations welcome. Quiet by default during the day, social after hours.
+            Cleanup and stewardship come with the room.
+          </p>
+          <div className="mt-10 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h3 className="eyebrow">What to include</h3>
+              <ul className="mt-4 grid gap-2.5 font-serif text-[15px] text-muted">
+                <li><span className="text-accent" aria-hidden>›</span> Title &amp; one-line intent</li>
+                <li><span className="text-accent" aria-hidden>›</span> Format &amp; size — practice, salon, workshop</li>
+                <li><span className="text-accent" aria-hidden>›</span> Preferred dates &amp; setup needs</li>
+                <li><span className="text-accent" aria-hidden>›</span> Access plan — members-only or public</li>
+              </ul>
+              <p className="mt-6 font-serif text-sm text-muted">
+                Not sure it fits? It probably does. The door is wider than you think.
+              </p>
+            </div>
+            <div className="card-hard p-6">
+              <div className="flex items-baseline justify-between">
+                <span className="eyebrow">Proposal</span>
+                <RefCode slug="host" label="FF-HOST" />
+              </div>
+              <div className="mt-6">
+                <FloorForm kind="host" />
+              </div>
+            </div>
+          </div>
+        </Section>
       </main>
       <Footer />
     </>
