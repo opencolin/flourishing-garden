@@ -47,3 +47,22 @@ export function DuotonePlate({ className = "" }: { className?: string }) {
     </figure>
   );
 }
+
+// A real photo under the theme-aware duotone treatment (.duo in globals.css).
+// Blacks → --duo-shadow, whites → --duo-highlight; flips with the pole.
+export function DuotoneImage({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div className={`duo ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    </div>
+  );
+}

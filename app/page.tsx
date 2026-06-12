@@ -3,9 +3,10 @@ import { Footer } from "./components/Footer";
 import { Divider } from "./components/Divider";
 import { Section } from "./components/Section";
 import { RefCode } from "./components/RefCode";
-import { DuotonePlate } from "./components/Duotone";
+import { DuotonePlate, DuotoneImage } from "./components/Duotone";
+import { FloorStatus } from "./components/FloorStatus";
 import { site } from "./lib/site";
-import { RHYTHMS, type Rhythm } from "./lib/floor";
+import { RHYTHMS, SPACES, type Rhythm } from "./lib/floor";
 
 const MODE: Record<Rhythm, string> = {
   quiet: "Day",
@@ -20,7 +21,7 @@ export default function Home() {
       <Nav />
       <main id="top" className="flex-1">
         {/* —— hero —— */}
-        <section className="wrap pt-16 pb-14 md:pt-24 animate-rise">
+        <section className="wrap pt-16 pb-10 md:pt-24 animate-rise">
           <div className="flex items-baseline justify-between gap-4">
             <span className="eyebrow">{site.kicker}</span>
             <RefCode slug="hero" label="FF-14F-SF" />
@@ -44,14 +45,12 @@ export default function Home() {
               Host an event
             </a>
           </div>
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 eyebrow">
-            <span>Frontier Tower · 14th Floor</span>
-            <span>Est. 2026</span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="pulse inline-block h-1.5 w-1.5 rounded-full bg-accent" /> {site.tagline}
-            </span>
-          </div>
         </section>
+
+        {/* —— live readout: the floor, right now —— */}
+        <div className="wrap pb-6">
+          <FloorStatus />
+        </div>
 
         <Divider slug="rhythm" />
 
@@ -79,9 +78,37 @@ export default function Home() {
           </div>
         </Section>
 
+        <Divider slug="floor" />
+
+        {/* —— the floor: spaces catalog —— */}
+        <Section id="floor" eyebrow="The space" title="The Floor" slug="floor">
+          <p className="mt-4 max-w-2xl font-serif text-muted">
+            Nine rooms, one front door. A catalog of the floor — what each room is for, and the
+            rhythm it keeps. Photographs run under the duotone; they change register when you do.
+          </p>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SPACES.map((s) => (
+              <figure key={s.code} className="card-hard overflow-hidden">
+                <DuotoneImage src={s.photo} alt={s.name} className="aspect-[4/3]" />
+                <figcaption className="border-t-2 border-frame p-4">
+                  <div className="flex items-center justify-between eyebrow">
+                    <span>{s.code}</span>
+                    <span className="text-accent">{MODE[s.rhythm]}</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-extrabold uppercase leading-tight tracking-tight">
+                    {s.name}
+                  </h3>
+                  <p className="mt-2 font-serif text-[14px] leading-snug text-muted">{s.caption}</p>
+                  <p className="mt-3 eyebrow">{s.spec}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Section>
+
         <Divider slug="frame" />
 
-        {/* —— institute frame (the one duotone plate) —— */}
+        {/* —— institute frame (the one abstract duotone plate) —— */}
         <section className="wrap grid items-center gap-8 py-12 md:grid-cols-2">
           <DuotonePlate />
           <div>
