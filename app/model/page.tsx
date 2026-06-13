@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { RefCode } from "../components/RefCode";
-import { FloorModel } from "../components/FloorModel";
+import { GardenModel } from "../components/GardenModel";
 
 export const metadata: Metadata = {
   title: "The Garden Model — The Flourishing Garden",
@@ -30,7 +30,7 @@ export default function ModelPage() {
           </p>
         </section>
         <section className="wrap pb-20">
-          <FloorModel />
+          <GardenModel />
         </section>
       </main>
       <Footer />

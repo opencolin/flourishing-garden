@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Chart } from "./Chart";
-import { MODEL_DEFAULTS } from "../lib/floor";
+import { MODEL_DEFAULTS } from "../lib/garden";
 
 // The Floor Model — a live operating-model instrument. Drag a dial, the break-even
 // recomputes and the chart repaints. Reads MODEL_DEFAULTS (the same numbers the
@@ -28,7 +28,7 @@ const DEFAULTS: Inputs = {
 };
 const EVENT_CONTRIB = MODEL_DEFAULTS.eventContribution;
 const PARTNER_RATE = MODEL_DEFAULTS.partnerRate;
-const STORAGE_KEY = "ff-model-v1";
+const STORAGE_KEY = "fg-model-v1";
 
 const usd = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -113,7 +113,7 @@ function Dial({
   );
 }
 
-export function FloorModel() {
+export function GardenModel() {
   const [i, setI] = useState<Inputs>(DEFAULTS);
   const [hydrated, setHydrated] = useState(false);
   const [copied, setCopied] = useState(false);

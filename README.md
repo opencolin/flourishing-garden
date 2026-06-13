@@ -49,7 +49,7 @@ pnpm install && pnpm dev   # http://localhost:3000
 - **All imagery is from [`the-swim-up/public`](https://github.com/opencolin/the-swim-up/tree/main/public)**, recaptioned for the flourishing context and run under a theme-aware duotone — nothing else.
 - **Independent homage** — not affiliated with Nous Research or the Human Flourishing Floor.
 - Contact is org-level + role titles only; no personal handles are republished.
-- `prefers-reduced-motion` honored; the apply/host forms are honest server actions (record intent via `FLOOR_WEBHOOK_URL` or the server log — no fake SaaS backend).
+- `prefers-reduced-motion` honored; the apply/host forms are honest server actions (record intent via `GARDEN_WEBHOOK_URL` or the server log — no fake SaaS backend).
 
 ## License
 [MIT](LICENSE) © 2026

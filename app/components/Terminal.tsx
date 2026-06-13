@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./Terminal.module.css";
-import { CADENCE, SPACES, MEMBERSHIP, MODEL_DEFAULTS } from "../lib/floor";
+import { CADENCE, SPACES, MEMBERSHIP, MODEL_DEFAULTS } from "../lib/garden";
 
 type Kind = "prompt" | "tool" | "out" | "sys";
 interface Line {
@@ -29,7 +29,7 @@ const SCRIPT: Line[] = [
   },
 ];
 
-// —— the floor, queryable. Every answer reads from app/lib/floor.ts, so the
+// —— the floor, queryable. Every answer reads from app/lib/garden.ts, so the
 //    concierge and the Floor Model never disagree. ——
 const NAV: Record<string, string> = { spaces: "garden", membership: "membership", host: "host" };
 

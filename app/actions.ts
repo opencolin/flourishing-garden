@@ -1,7 +1,7 @@
 "use server";
 
 // ONE server action for BOTH the membership application and the host proposal,
-// discriminated by `kind`. Honest destination: if FLOOR_WEBHOOK_URL is set we
+// discriminated by `kind`. Honest destination: if GARDEN_WEBHOOK_URL is set we
 // POST there; otherwise we record the intent server-side. No fake SaaS backend.
 
 export type FormState =
@@ -12,8 +12,8 @@ export type FormState =
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function record(kind: string, data: Record<string, string>) {
-  const payload = { kind, ...data, submittedAt: new Date().toISOString(), source: "flourishing-floor" };
-  const hook = process.env.FLOOR_WEBHOOK_URL;
+  const payload = { kind, ...data, submittedAt: new Date().toISOString(), source: "flourishing-garden" };
+  const hook = process.env.GARDEN_WEBHOOK_URL;
   if (hook) {
     const r = await fetch(hook, {
       method: "POST",
@@ -24,12 +24,12 @@ async function record(kind: string, data: Record<string, string>) {
     if (!r.ok) throw new Error("delivery failed");
   } else {
     // Honest: the submission is captured in the server log until a delivery
-    // backend (email/DB/webhook) is wired via FLOOR_WEBHOOK_URL.
-    console.log("[floor] submission", payload);
+    // backend (email/DB/webhook) is wired via GARDEN_WEBHOOK_URL.
+    console.log("[garden] submission", payload);
   }
 }
 
-export async function submitToFloor(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function submitToGarden(_prev: FormState, formData: FormData): Promise<FormState> {
   // honeypot — bots fill hidden fields; humans don't. Silently accept + drop.
   if (String(formData.get("company") || "").trim()) {
     return { status: "ok", message: "Thanks — received." };

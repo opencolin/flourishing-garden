@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CADENCE } from "../lib/floor";
+import { CADENCE } from "../lib/garden";
 
 // The "kettle's-on" readout. Genuinely computed from the visitor's local clock —
 // never a faked gauge. Quiet hours by day, community by night, resting overnight.
@@ -25,7 +25,7 @@ function compute(d: Date) {
   return { day, clock, mode, today };
 }
 
-export function FloorStatus() {
+export function GardenStatus() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     setNow(new Date());

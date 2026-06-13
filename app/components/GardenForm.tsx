@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { submitToFloor, type FormState } from "../actions";
+import { submitToGarden, type FormState } from "../actions";
 
 const initial: FormState = { status: "idle" };
 
@@ -36,8 +36,8 @@ function Field({
   );
 }
 
-export function FloorForm({ kind }: { kind: "apply" | "host" }) {
-  const [state, action, pending] = useActionState(submitToFloor, initial);
+export function GardenForm({ kind }: { kind: "apply" | "host" }) {
+  const [state, action, pending] = useActionState(submitToGarden, initial);
 
   if (state.status === "ok") {
     return (

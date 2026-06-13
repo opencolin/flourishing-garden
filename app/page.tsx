@@ -4,11 +4,11 @@ import { Divider } from "./components/Divider";
 import { Section } from "./components/Section";
 import { RefCode } from "./components/RefCode";
 import { DuotoneImage } from "./components/Duotone";
-import { FloorStatus } from "./components/FloorStatus";
+import { GardenStatus } from "./components/GardenStatus";
 import { Terminal } from "./components/Terminal";
-import { FloorForm } from "./components/FloorForm";
+import { GardenForm } from "./components/GardenForm";
 import { site } from "./lib/site";
-import { RHYTHMS, SPACES, MEMBERSHIP, ABOUT, POLICIES, LEADS, type Rhythm } from "./lib/floor";
+import { RHYTHMS, SPACES, MEMBERSHIP, ABOUT, POLICIES, LEADS, type Rhythm } from "./lib/garden";
 
 const MODE: Record<Rhythm, string> = {
   quiet: "Day",
@@ -51,7 +51,7 @@ export default function Home() {
 
         {/* —— live readout: the garden, right now —— */}
         <div className="wrap pb-6">
-          <FloorStatus />
+          <GardenStatus />
         </div>
 
         <Divider slug="rhythm" />
@@ -213,7 +213,7 @@ export default function Home() {
               </div>
               <p className="mt-3 font-serif text-sm text-muted">{MEMBERSHIP.terms}</p>
               <div className="mt-6">
-                <FloorForm kind="apply" />
+                <GardenForm kind="apply" />
               </div>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function Home() {
                 <RefCode slug="host" label="FG-HOST" />
               </div>
               <div className="mt-6">
-                <FloorForm kind="host" />
+                <GardenForm kind="host" />
               </div>
             </div>
           </div>
