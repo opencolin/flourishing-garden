@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./Terminal.module.css";
-import { CADENCE, SPACES, MEMBERSHIP } from "../lib/floor";
+import { CADENCE, SPACES, MEMBERSHIP, MODEL_DEFAULTS } from "../lib/floor";
 
 type Kind = "prompt" | "tool" | "out" | "sys";
 interface Line {
@@ -40,9 +40,20 @@ function respond(cmd: string): Line[] | "clear" {
 
   if (c === "help")
     return [
-      { kind: "out", text: "commands — help · events · spaces · membership · host · whoami · clear" },
+      { kind: "out", text: "commands — help · events · spaces · model · membership · host · whoami · clear" },
       { kind: "out", text: "(spaces, membership and host will also walk you there.)" },
     ];
+
+  if (c === "model") {
+    const m = MODEL_DEFAULTS;
+    const perMember = m.monthlyDues * (1 - m.scholarshipPct);
+    const otherRev = m.eventsPerMonth * m.eventContribution + m.partnerHours * m.partnerRate;
+    const breakEven = Math.max(0, Math.ceil((m.fixedMonthly - otherRev) / perMember));
+    return [
+      { kind: "tool", text: "model --break-even", time: "0.3s" },
+      { kind: "out", text: `On the house assumptions, the floor sustains itself at ${breakEven} members. Turn the dials yourself → /model` },
+    ];
+  }
 
   if (c === "events" || c === "cadence")
     return [

@@ -3,7 +3,7 @@ import { Footer } from "./components/Footer";
 import { Divider } from "./components/Divider";
 import { Section } from "./components/Section";
 import { RefCode } from "./components/RefCode";
-import { DuotonePlate, DuotoneImage } from "./components/Duotone";
+import { DuotoneImage } from "./components/Duotone";
 import { FloorStatus } from "./components/FloorStatus";
 import { Terminal } from "./components/Terminal";
 import { FloorForm } from "./components/FloorForm";
@@ -124,9 +124,15 @@ export default function Home() {
 
         <Divider slug="frame" />
 
-        {/* —— institute frame (the one abstract duotone plate) —— */}
+        {/* —— institute frame (real photo from the-swim-up/public, under duotone) —— */}
         <section className="wrap grid items-center gap-8 py-12 md:grid-cols-2">
-          <DuotonePlate />
+          <figure className="card-hard overflow-hidden">
+            <DuotoneImage src="/photos/photo-hero.jpg" alt="The floor on the 14th of Frontier Tower" className="aspect-[8/5]" />
+            <figcaption className="flex items-center justify-between border-t-2 border-frame px-4 py-2 eyebrow">
+              <span>Plate 01 · The Floor</span>
+              <span>Frontier Tower · 14F</span>
+            </figcaption>
+          </figure>
           <div>
             <span className="eyebrow">The 14th floor</span>
             <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight">
@@ -138,6 +144,30 @@ export default function Home() {
               the night, and a heated pool for the in-between. The kettle&apos;s always on.
             </p>
           </div>
+        </section>
+
+        <Divider slug="model" />
+
+        {/* —— the floor model teaser —— */}
+        <section className="wrap py-12">
+          <a
+            href="/model"
+            className="card-hard group flex flex-col gap-4 p-7 md:flex-row md:items-center md:justify-between"
+          >
+            <div>
+              <span className="eyebrow text-accent">The instrument · FF-MODEL</span>
+              <h2 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight md:text-3xl">
+                Does the floor sustain itself?
+              </h2>
+              <p className="mt-2 max-w-xl font-serif text-[15px] text-muted">
+                Open the Floor Model and find out. Six dials, a live break-even, and a link you can
+                send — a model you operate, not a pitch you read.
+              </p>
+            </div>
+            <span className="shrink-0 self-start border-2 border-frame bg-accent px-5 py-2.5 font-mono text-sm uppercase tracking-[0.14em] text-canvas shadow-[4px_4px_0_var(--color-frame)] transition-transform duration-150 group-hover:-translate-y-0.5 md:self-auto">
+              Run the model →
+            </span>
+          </a>
         </section>
 
         <Divider slug="about" />
