@@ -2,6 +2,28 @@
 
 Newest first. One entry per meaningful state change. Keep it skimmable.
 
+## 2026-06-12 — v0.2 → v2.0 shipped + DEPLOYED ✅
+- **All 7 releases shipped & tagged** (`v0.1`…`v2.0`), each on a `release/*` branch:
+  - **v0.2** Paper pole — hero + four-rhythms instrument panel + institute frame
+  - **v0.3** The Floor — theme-aware duotone spaces catalog (flips navy⇄amber with the pole) + a
+    genuinely-computed day/night "kettle's-on" status strip
+  - **v0.4** Concierge terminal — `events/spaces/model/membership/host/whoami` + easter eggs; reads
+    `floor.ts`; deep-links to live anchors (always amber, even in paper)
+  - **v1.0** Belong — apply + host on **ONE** server action (`kind` discriminator) + honeypot +
+    in-instrument success; About (MVV) panel
+  - **v1.5** Norms & Floor Leads — six ref-coded policy cards (Safety & Care = full-width Priority) +
+    leads by role only (PII gate verified clean)
+  - **v2.0** The Floor Model — `/model` live break-even instrument (6 dials, repainting chart,
+    URL-encoded shareable scenario, localStorage); terminal `model` prints the SAME break-even;
+    institute frame swapped to real `photo-hero.jpg` — **every image is from `the-swim-up/public`**
+- **DEPLOYED to production** → **https://flourishing-floor.vercel.app** (Vercel project
+  `flourishing-floor`, scope `dablclub`). Verified live: both routes 200, theme toggle, live status
+  strip (FRI · COMMUNITY NIGHT), `/model` recompute + URL permalink (`?m=…`), terminal↔Model agree
+  (break-even 108), 0 console errors.
+- **Scope call:** skipped a separate sample-data "community-night dashboard" — the live `FloorStatus`
+  and the Floor Model are two *genuine* instruments; faux metrics would break the council's
+  "never fake a gauge" bar.
+
 ## 2026-06-12 — v0.1 Foundation shipped ✅
 - **PM council ratified** the roadmap (`docs/plans/council/RATIFIED-ROADMAP.md`) via the
   `flourishing-floor-council` workflow (5 PM personas + chair). Showpiece = `/model`.

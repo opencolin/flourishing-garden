@@ -1,6 +1,7 @@
 # The Flourishing Floor — Plan
 
-Status: **v0.1 foundation in progress.** Read `docs/CONCEPT.md` first, then this,
+Status: **COMPLETE — v0.1 → v2.0 shipped & deployed.** Live at
+**https://flourishing-floor.vercel.app**. Read `docs/CONCEPT.md` first, then this,
 then `PROGRESS.md`. Roadmap ratified by the PM council → `docs/plans/council/`.
 
 ## Working method (per owner directive — same as Hermes Garden)
