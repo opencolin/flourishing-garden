@@ -26,7 +26,7 @@ export default function Home() {
         <section className="wrap pt-16 pb-10 md:pt-24 animate-rise">
           <div className="flex items-baseline justify-between gap-4">
             <span className="eyebrow">{site.kicker}</span>
-            <RefCode slug="hero" label="FF-14F-SF" />
+            <RefCode slug="hero" label="FG-SOMA-SF" />
           </div>
           <h1 className="mt-8 font-pixel uppercase leading-[0.95] text-[clamp(2.25rem,7vw,5rem)]">
             <span className="block">A living lab for</span>
@@ -38,7 +38,7 @@ export default function Home() {
               href="/#membership"
               className="border-2 border-frame bg-accent px-5 py-2.5 text-canvas shadow-[4px_4px_0_var(--color-frame)] transition-transform duration-150 hover:-translate-y-0.5"
             >
-              Apply to the floor
+              Apply to the garden
             </a>
             <a
               href="/#host"
@@ -49,7 +49,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* —— live readout: the floor, right now —— */}
+        {/* —— live readout: the garden, right now —— */}
         <div className="wrap pb-6">
           <FloorStatus />
         </div>
@@ -59,7 +59,7 @@ export default function Home() {
         {/* —— the four rhythms —— */}
         <Section id="rhythm" eyebrow="The cadence" title="Four rhythms" slug="rhythm">
           <p className="mt-4 max-w-2xl font-serif text-muted">
-            The floor runs on four rhythms. Two quiet, two loud — all of them on purpose. The
+            The garden runs on four rhythms. Two quiet, two loud — all of them on purpose. The
             day is for the work; the night is for the people who do it.
           </p>
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -83,9 +83,9 @@ export default function Home() {
         <Divider slug="concierge" />
 
         {/* —— the concierge terminal —— */}
-        <Section id="concierge" eyebrow="The front desk" title="Ask the floor" slug="concierge">
+        <Section id="concierge" eyebrow="The front desk" title="Ask the garden" slug="concierge">
           <p className="mt-4 max-w-2xl font-serif text-muted">
-            The floor answers. Type into the concierge — it reads the same ledger the rest of the
+            The garden answers. Type into the concierge — it reads the same ledger the rest of the
             site does, so it never makes anything up.{" "}
             <span className="font-mono text-[13px]">events · spaces · membership · host · whoami</span>.
           </p>
@@ -94,12 +94,12 @@ export default function Home() {
           </div>
         </Section>
 
-        <Divider slug="floor" />
+        <Divider slug="garden" />
 
-        {/* —— the floor: spaces catalog —— */}
-        <Section id="floor" eyebrow="The space" title="The Floor" slug="floor">
+        {/* —— the garden: rooms catalog —— */}
+        <Section id="garden" eyebrow="The space" title="The Garden" slug="garden">
           <p className="mt-4 max-w-2xl font-serif text-muted">
-            Nine rooms, one front door. A catalog of the floor — what each room is for, and the
+            Nine rooms, one front door. A catalog of the garden — what each room is for, and the
             rhythm it keeps. Photographs run under the duotone; they change register when you do.
           </p>
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,45 +122,36 @@ export default function Home() {
           </div>
         </Section>
 
-        <Divider slug="frame" />
+        <Divider slug="home" />
 
-        {/* —— institute frame (real photo from the-swim-up/public, under duotone) —— */}
-        <section className="wrap grid items-center gap-8 py-12 md:grid-cols-2">
-          <figure className="card-hard overflow-hidden">
-            <DuotoneImage src="/photos/photo-hero.jpg" alt="The floor on the 14th of Frontier Tower" className="aspect-[8/5]" />
-            <figcaption className="flex items-center justify-between border-t-2 border-frame px-4 py-2 eyebrow">
-              <span>Plate 01 · The Floor</span>
-              <span>Frontier Tower · 14F</span>
-            </figcaption>
-          </figure>
-          <div>
-            <span className="eyebrow">The 14th floor</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight">
-              An institute, not an office
-            </h2>
-            <p className="mt-4 max-w-md font-serif text-[15px] text-muted">
-              On the 14th floor of Frontier Tower, the floor keeps the manners of a scientific
-              institute and the hours of a good bar. Quiet rooms for the work, a long table for
-              the night, and a heated pool for the in-between. The kettle&apos;s always on.
-            </p>
-          </div>
+        {/* —— the premise (a SoMa home, no photo) —— */}
+        <section className="wrap py-14">
+          <span className="eyebrow">SoMa · San Francisco</span>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold uppercase tracking-tight md:text-4xl">
+            A home, not an office
+          </h2>
+          <p className="mt-5 max-w-2xl font-serif text-lg text-muted">
+            The garden is a house in SoMa — quiet rooms for the work, a long table for the night,
+            and a patio you actually sit in. It keeps the manners of a scientific institute and the
+            hours of a good kitchen. The kettle&apos;s always on.
+          </p>
         </section>
 
         <Divider slug="model" />
 
-        {/* —— the floor model teaser —— */}
+        {/* —— the garden model teaser —— */}
         <section className="wrap py-12">
           <a
             href="/model"
             className="card-hard group flex flex-col gap-4 p-7 md:flex-row md:items-center md:justify-between"
           >
             <div>
-              <span className="eyebrow text-accent">The instrument · FF-MODEL</span>
+              <span className="eyebrow text-accent">The instrument · FG-MODEL</span>
               <h2 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight md:text-3xl">
-                Does the floor sustain itself?
+                Does the garden sustain itself?
               </h2>
               <p className="mt-2 max-w-xl font-serif text-[15px] text-muted">
-                Open the Floor Model and find out. Six dials, a live break-even, and a link you can
+                Open the Garden Model and find out. Six dials, a live break-even, and a link you can
                 send — a model you operate, not a pitch you read.
               </p>
             </div>
@@ -173,7 +164,7 @@ export default function Home() {
         <Divider slug="about" />
 
         {/* —— about: mission / vision / values —— */}
-        <Section id="about" eyebrow="The premise" title="What the floor is for" slug="about">
+        <Section id="about" eyebrow="The premise" title="What the garden is for" slug="about">
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {([["Mission", ABOUT.mission], ["Vision", ABOUT.vision], ["Values", ABOUT.values]] as const).map(
               ([k, v]) => (
@@ -218,7 +209,7 @@ export default function Home() {
             <div className="card-hard p-6">
               <div className="flex items-baseline justify-between">
                 <span className="eyebrow">Application</span>
-                <RefCode slug="apply" label="FF-APPLY" />
+                <RefCode slug="apply" label="FG-APPLY" />
               </div>
               <p className="mt-3 font-serif text-sm text-muted">{MEMBERSHIP.terms}</p>
               <div className="mt-6">
@@ -231,7 +222,7 @@ export default function Home() {
         <Divider slug="host" />
 
         {/* —— host here —— */}
-        <Section id="host" eyebrow="Host here" title="Bring something to the floor" slug="host">
+        <Section id="host" eyebrow="Host here" title="Bring something to the garden" slug="host">
           <p className="mt-4 max-w-2xl font-serif text-muted">
             We welcome facilitators, researchers, and community stewards. Members-first scheduling;
             public collaborations welcome. Quiet by default during the day, social after hours.
@@ -253,7 +244,7 @@ export default function Home() {
             <div className="card-hard p-6">
               <div className="flex items-baseline justify-between">
                 <span className="eyebrow">Proposal</span>
-                <RefCode slug="host" label="FF-HOST" />
+                <RefCode slug="host" label="FG-HOST" />
               </div>
               <div className="mt-6">
                 <FloorForm kind="host" />
@@ -267,12 +258,12 @@ export default function Home() {
         {/* —— norms & care —— */}
         <Section id="norms" eyebrow="House rules" title="Norms &amp; care" slug="norms">
           <p className="mt-4 max-w-2xl font-serif text-muted">
-            Clear norms keep the floor welcoming and productive. Six of them — terse on purpose,
+            Clear norms keep the garden welcoming and productive. Six of them — terse on purpose,
             and meant.
           </p>
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {POLICIES.map((p) => {
-              const safety = p.code === "FF-POL-06";
+              const safety = p.code === "FG-POL-06";
               return (
                 <div
                   key={p.code}
@@ -296,8 +287,8 @@ export default function Home() {
 
         <Divider slug="contact" />
 
-        {/* —— floor leads —— */}
-        <Section id="contact" eyebrow="Find us" title="Floor leads" slug="contact">
+        {/* —— garden leads —— */}
+        <Section id="contact" eyebrow="Find us" title="Garden leads" slug="contact">
           <p className="mt-4 max-w-2xl font-serif text-muted">
             Reach the anchor team for partnerships, hosting, or a question. Roles, not names for
             show — write to whichever fits and it&apos;ll find the right person.
@@ -318,7 +309,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-8 eyebrow">Frontier Tower · 14th Floor · San Francisco · Est. 2026</p>
+          <p className="mt-8 eyebrow">A house in SoMa · San Francisco · Est. 2026</p>
         </Section>
       </main>
       <Footer />

@@ -201,12 +201,12 @@ export function FloorModel() {
         <div className={`ants bg-surface p-6 ${sustains ? "" : ""}`}>
           <span className="eyebrow">Verdict</span>
           <p className="mt-3 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight md:text-3xl">
-            {sustains ? "The floor sustains itself." : "Not yet sustaining."}
+            {sustains ? "The garden sustains itself." : "Not yet sustaining."}
           </p>
           <p className="mt-3 font-serif text-[15px] text-muted">
             {sustains
-              ? `At ${i.members} members and ${usd(i.dues)} dues, the floor runs a surplus of ${usd(o.surplus)} a month. It breaks even at ${o.breakEven} members.`
-              : `Short ${usd(-o.surplus)} a month. On these dials the floor breaks even at ${o.breakEven} members — ${Math.max(0, o.breakEven - i.members)} more than today.`}
+              ? `At ${i.members} members and ${usd(i.dues)} dues, the garden runs a surplus of ${usd(o.surplus)} a month. It breaks even at ${o.breakEven} members.`
+              : `Short ${usd(-o.surplus)} a month. On these dials the garden breaks even at ${o.breakEven} members — ${Math.max(0, o.breakEven - i.members)} more than today.`}
           </p>
         </div>
 

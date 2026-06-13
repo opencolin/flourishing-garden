@@ -1,6 +1,6 @@
 // Deterministic catalog reference code from a section slug (the catalog "tell").
 // Same slug -> same code, so view-source survives scrutiny (no random values).
-export function refCode(slug: string, prefix = "FF"): string {
+export function refCode(slug: string, prefix = "FG"): string {
   let h = 2166136261;
   for (let i = 0; i < slug.length; i++) {
     h ^= slug.charCodeAt(i);

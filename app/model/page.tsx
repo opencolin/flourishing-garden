@@ -5,9 +5,9 @@ import { RefCode } from "../components/RefCode";
 import { FloorModel } from "../components/FloorModel";
 
 export const metadata: Metadata = {
-  title: "The Floor Model — The Flourishing Floor",
+  title: "The Garden Model — The Flourishing Garden",
   description:
-    "A live operating-model instrument for The Flourishing Floor. Drag the dials; the break-even recomputes. Illustrative, labeled, shareable.",
+    "A live operating-model instrument for The Flourishing Garden. Drag the dials; the break-even recomputes. Illustrative, labeled, shareable.",
 };
 
 export default function ModelPage() {
@@ -18,10 +18,10 @@ export default function ModelPage() {
         <section className="wrap pt-16 pb-10 md:pt-20 animate-rise">
           <div className="flex items-baseline justify-between gap-4">
             <span className="eyebrow">The instrument</span>
-            <RefCode slug="model" label="FF-MODEL" />
+            <RefCode slug="model" label="FG-MODEL" />
           </div>
           <h1 className="mt-6 font-pixel uppercase leading-[0.95] text-[clamp(2rem,6vw,4rem)]">
-            The Floor Model
+            The Garden Model
           </h1>
           <p className="mt-6 max-w-2xl font-serif text-lg text-muted md:text-xl">
             Not a pitch — a model you operate. Drag a dial and the break-even recomputes live. The

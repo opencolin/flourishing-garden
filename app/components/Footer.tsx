@@ -14,7 +14,7 @@ export function Footer() {
               </span>
             ))}
           </div>
-          <p className="mt-4 eyebrow">A living lab for human flourishing · Frontier Tower</p>
+          <p className="mt-4 eyebrow">A living lab for human flourishing · SoMa, San Francisco</p>
           <p className="mt-4 max-w-md font-serif italic text-muted">{site.tagline}</p>
         </div>
 

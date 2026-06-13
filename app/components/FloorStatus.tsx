@@ -11,7 +11,7 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MODE_LABEL = {
   quiet: "Quiet hours",
   community: "Community night",
-  rest: "Floor resting",
+  rest: "Garden resting",
 } as const;
 
 type Mode = keyof typeof MODE_LABEL;
@@ -40,7 +40,7 @@ export function FloorStatus() {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.18em] text-accent">
           <span className="pulse inline-block h-2 w-2 rounded-full bg-accent" aria-hidden />
-          On the floor now
+          In the garden now
         </span>
         <span className="tabular-nums text-muted">
           {s ? `${s.day.toUpperCase()} · ${s.clock}` : "— · --:--"}

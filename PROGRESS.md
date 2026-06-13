@@ -2,6 +2,20 @@
 
 Newest first. One entry per meaningful state change. Keep it skimmable.
 
+## 2026-06-12 — v2.1 Rebrand: The Flourishing **Garden** + SoMa home 🌱
+- **Renamed Floor → Garden** across all rendered copy: wordmark, title, nav ("The Garden"),
+  ref-code prefix `FF`→`FG`, "The Floor Model"→"The Garden Model", "Garden leads", terminal
+  (`concierge@flourishing-garden`, `ls /garden`, all command output), status strip ("In the
+  garden now"), verdict ("The garden sustains itself"). Internal identifiers (component names,
+  `ff-theme` key) kept — not user-visible.
+- **Relocated** Frontier Tower / 14th floor → **a house in SoMa, San Francisco**. Removed all
+  floor/tower/rooftop mentions. "The Floor" room → **The Studio**; "The Pool Deck" → **The Patio**;
+  Front Door now "A house in SoMa"; pool is a year-round plunge (no 25m/laps).
+- **Removed `photo-hero.jpg`** (file + usage). The institute frame is now a photo-less typographic
+  statement — **"A home, not an office."** All 9 remaining images are still from `the-swim-up/public`.
+- New URL **https://flourishing-garden.vercel.app**. Verified clean (no frontier/14th/rooftop/"the
+  floor"), both poles, 0 errors. Tagged **v2.1**.
+
 ## 2026-06-12 — v0.2 → v2.0 shipped + DEPLOYED ✅
 - **All 7 releases shipped & tagged** (`v0.1`…`v2.0`), each on a `release/*` branch:
   - **v0.2** Paper pole — hero + four-rhythms instrument panel + institute frame

@@ -13,7 +13,7 @@ interface Line {
 
 const BOOT: Line = {
   kind: "sys",
-  text: "flourishing-floor concierge · frontier tower, 14F · quiet by day, community by night",
+  text: "flourishing-garden concierge · soma, san francisco · quiet by day, community by night",
 };
 
 // Authored intro session (voice-reviewed): the concierge answers, then hands you the keys.
@@ -31,7 +31,7 @@ const SCRIPT: Line[] = [
 
 // —— the floor, queryable. Every answer reads from app/lib/floor.ts, so the
 //    concierge and the Floor Model never disagree. ——
-const NAV: Record<string, string> = { spaces: "floor", membership: "membership", host: "host" };
+const NAV: Record<string, string> = { spaces: "garden", membership: "membership", host: "host" };
 
 function respond(cmd: string): Line[] | "clear" {
   const c = cmd.toLowerCase().trim();
@@ -51,7 +51,7 @@ function respond(cmd: string): Line[] | "clear" {
     const breakEven = Math.max(0, Math.ceil((m.fixedMonthly - otherRev) / perMember));
     return [
       { kind: "tool", text: "model --break-even", time: "0.3s" },
-      { kind: "out", text: `On the house assumptions, the floor sustains itself at ${breakEven} members. Turn the dials yourself → /model` },
+      { kind: "out", text: `On the house assumptions, the garden sustains itself at ${breakEven} members. Turn the dials yourself → /model` },
     ];
   }
 
@@ -64,9 +64,9 @@ function respond(cmd: string): Line[] | "clear" {
       })),
     ];
 
-  if (c === "spaces" || c === "ls" || c === "floor")
+  if (c === "spaces" || c === "ls" || c === "garden")
     return [
-      { kind: "tool", text: "ls /floor", time: "0.1s" },
+      { kind: "tool", text: "ls /garden", time: "0.1s" },
       ...SPACES.map((s) => ({
         kind: "out" as const,
         text: `${s.code.padEnd(13)} ${s.name.padEnd(16)} ${s.spec}`,
@@ -91,12 +91,12 @@ function respond(cmd: string): Line[] | "clear" {
 
   if (c === "whoami")
     return [
-      { kind: "out", text: "a guest — for now. the floor doesn't know your name yet, but the kettle's on. apply and we'll fix that." },
+      { kind: "out", text: "a guest — for now. the garden doesn't know your name yet, but the kettle's on. apply and we'll fix that." },
     ];
 
   // —— easter eggs ——
   if (c === "kettle") return [{ kind: "out", text: "● the kettle's on. it's always on." }];
-  if (c.startsWith("sudo")) return [{ kind: "out", text: "no root on the floor. it runs on consent, not privileges." }];
+  if (c.startsWith("sudo")) return [{ kind: "out", text: "no root in the garden. it runs on consent, not privileges." }];
   if (c === "flourish") return [{ kind: "out", text: "↑ that's the whole idea." }];
 
   return [{ kind: "out", text: `command not found: ${cmd} — try 'help'` }];
@@ -241,7 +241,7 @@ export function Terminal() {
         <span className={styles.dot} />
         <span className={styles.dot} />
         <span className={styles.dot} />
-        <span className="ml-2 eyebrow">concierge@flourishing-floor</span>
+        <span className="ml-2 eyebrow">concierge@flourishing-garden</span>
         <span className="ml-auto inline-flex items-center gap-1.5 eyebrow">
           <span className="pulse inline-block h-1.5 w-1.5 rounded-full bg-accent" /> live
         </span>
@@ -253,7 +253,7 @@ export function Terminal() {
         className={styles.screen}
         onClick={focusInput}
         role="log"
-        aria-label="Floor concierge session"
+        aria-label="Garden concierge session"
       >
         {rendered.map((l, i) => (
           <LineView key={`r${i}`} line={l} />

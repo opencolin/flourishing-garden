@@ -54,7 +54,7 @@ export async function submitToFloor(_prev: FormState, formData: FormData): Promi
     }
     return {
       status: "ok",
-      message: "Proposal received. A Floor Lead will confirm fit, timing, and support — usually within a week.",
+      message: "Proposal received. A Garden Lead will confirm fit, timing, and support — usually within a week.",
     };
   }
 
