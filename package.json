@@ -1,6 +1,6 @@
 {
-  "name": "flourishing-floor",
-  "version": "2.0.0",
+  "name": "flourishing-garden",
+  "version": "2.1.0",
   "private": true,
   "scripts": {
     "dev": "node scripts/gen-version.mjs && next dev",
